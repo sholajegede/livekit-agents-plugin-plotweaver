@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+*.log
+smoke-test.wav
+.DS_Store
+BUILD_PLAN.md
+BUILD_LOG.md
+CLAUDE.md
+AGENTS.md

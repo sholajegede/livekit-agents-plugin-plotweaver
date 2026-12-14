@@ -1,0 +1,87 @@
+{
+  "name": "livekit-agents-plugin-plotweaver",
+  "version": "0.1.0",
+  "description": "Plotweaver speech-to-text and text-to-speech for LiveKit Node Agents, for Yoruba, Hausa, Igbo, Nigerian Pidgin, Nigerian English and more African languages",
+  "license": "Apache-2.0",
+  "author": "Shola Jegede",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sholajegede/livekit-agents-plugin-plotweaver.git"
+  },
+  "homepage": "https://github.com/sholajegede/livekit-agents-plugin-plotweaver#readme",
+  "bugs": "https://github.com/sholajegede/livekit-agents-plugin-plotweaver/issues",
+  "keywords": [
+    "livekit",
+    "livekit-agents",
+    "voice-ai",
+    "speech-to-text",
+    "text-to-speech",
+    "african-languages",
+    "yoruba",
+    "hausa",
+    "igbo",
+    "pidgin",
+    "plotweaver"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "smoke": "tsx examples/smoke-test.ts",
+    "agent": "tsx examples/agent.ts dev",
+    "prepublishOnly": "npm run typecheck && npm run lint && npm test && npm run build"
+  },
+  "dependencies": {
+    "ws": "^8.21.0"
+  },
+  "peerDependencies": {
+    "@livekit/agents": "^1.12.0",
+    "@livekit/rtc-node": "^1.2.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@livekit/agents": "^1.12.0",
+    "@livekit/agents-plugin-openai": "^1.12.0",
+    "@livekit/agents-plugin-silero": "^1.12.0",
+    "@livekit/rtc-node": "^1.2.4",
+    "@types/node": "^22.20.8",
+    "@types/ws": "^8.18.2",
+    "dotenv": "^18.0.10",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "tsup": "^9.0.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
+  }
+}
